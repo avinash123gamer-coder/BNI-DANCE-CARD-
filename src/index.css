@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-crimson: #b91c1c;
+  --color-crimson-hover: #991b1b;
+  --color-crimson-soft: #fef2f2;
+  --color-obsidian: #0b0d10;
+  --color-obsidian-soft: #14171d;
+  --color-canvas: #fafafa;
+  --color-ink: #0b0d10;
+  --color-ink-muted: #525866;
+
+  /* Backward-compatible tokens */
+  --color-bni-red: #b91c1c;
+  --color-bni-red-dark: #991b1b;
+  --color-bni-charcoal: #0b0d10;
+  --color-bni-slate: #fafafa;
+
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #fafafa;
+    color: #0b0d10;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Executive layered surfaces & shadows */
+.surface-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(11, 13, 16, 0.08);
+  box-shadow:
+    0 1px 2px rgba(11, 13, 16, 0.03),
+    0 8px 24px -12px rgba(11, 13, 16, 0.06);
+}
+
+.surface-card-hover {
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.surface-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(11, 13, 16, 0.14);
+  box-shadow:
+    0 2px 6px rgba(11, 13, 16, 0.04),
+    0 18px 38px -16px rgba(11, 13, 16, 0.12);
+}
+
+.surface-obsidian {
+  background: linear-gradient(155deg, #0b0d10 0%, #131720 62%, #19161a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.2),
+    0 24px 48px -20px rgba(11, 13, 16, 0.45);
+}
+
+/* Restrained glassmorphism strictly for sticky headers, floating bars & preview cards */
+.glass-header {
+  background-color: rgba(250, 250, 250, 0.8);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: 1px solid rgba(11, 13, 16, 0.07);
+}
+
+.glass-bar-white {
+  background-color: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(11, 13, 16, 0.08);
+  box-shadow: 0 10px 30px -16px rgba(11, 13, 16, 0.14);
+}
+
+.glass-preview-panel {
+  background-color: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border: 1px solid rgba(11, 13, 16, 0.08);
+  box-shadow:
+    0 1px 2px rgba(11, 13, 16, 0.03),
+    0 20px 50px -24px rgba(11, 13, 16, 0.16);
+}
+
+/* Faint pure white architectural grid pattern matching Dance Card reference */
+.bg-arch-grid {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(226, 232, 240, 0.6) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.6) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Tactile button & input polish */
+.btn-tactile {
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-tactile:active:not(:disabled) {
+  transform: scale(0.982);
+}
+
+.input-exec {
+  width: 100%;
+  border-radius: 0.625rem;
+  border: 1px solid rgba(11, 13, 16, 0.13);
+  background-color: #ffffff;
+  color: #0b0d10;
+  outline: none;
+  transition:
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.input-exec::placeholder {
+  color: #9ca3af;
+}
+
+.input-exec:hover:not(:disabled):not(:focus) {
+  border-color: rgba(11, 13, 16, 0.24);
+}
+
+.input-exec:focus {
+  border-color: #b91c1c;
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.1);
+}
+
+/* Ambient auth canvas depth */
+.auth-ambient {
+  background-color: #fafafa;
+  background-image:
+    radial-gradient(60% 45% at 18% 12%, rgba(185, 28, 28, 0.055) 0%, rgba(185, 28, 28, 0) 65%),
+    radial-gradient(50% 42% at 85% 88%, rgba(11, 13, 16, 0.055) 0%, rgba(11, 13, 16, 0) 68%),
+    radial-gradient(circle at 50% 50%, rgba(11, 13, 16, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px;
+}
+
+/* Cinematic entrance animations (compositor-only transform & opacity) */
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes stepIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-fade-rise {
+  animation: fadeRise 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-rise-1 {
+  animation: fadeRise 560ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+}
+
+.animate-fade-rise-2 {
+  animation: fadeRise 580ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+.animate-fade-rise-3 {
+  animation: fadeRise 600ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+.animate-step-in {
+  animation: stepIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-in {
+  animation: modalIn 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.preview-deterrent {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Clean custom scrollbars for split-screen preview pane */
+.scroll-subtle::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scroll-subtle::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scroll-subtle::-webkit-scrollbar-thumb {
+  background-color: rgba(11, 13, 16, 0.14);
+  border-radius: 999px;
+}
+
+.scroll-subtle::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(11, 13, 16, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-rise,
+  .animate-fade-rise-1,
+  .animate-fade-rise-2,
+  .animate-fade-rise-3,
+  .animate-step-in,
+  .animate-modal-in {
+    animation: none !important;
+  }
+  .surface-card-hover,
+  .btn-tactile,
+  .input-exec {
+    transition: none !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .preview-deterrent {
+    visibility: hidden !important;
+    height: 0 !important;
+    overflow: hidden !important;
+  }
+  .preview-print-notice {
+    display: block !important;
+  }
+}

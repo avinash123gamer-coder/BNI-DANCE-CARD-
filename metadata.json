@@ -1,0 +1,6 @@
+{
+  "name": "BNI Dance Card",
+  "description": "Multi-tenant digital business profile platform by PixelKey for BNI members in India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
